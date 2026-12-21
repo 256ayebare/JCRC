@@ -50,7 +50,7 @@
                         @auth
                             <a href="{{ route('dashboard') }}" class="btn btn-primary">Open my dashboard</a>
                         @else
-                            <a href="{{ route('login') }}" class="btn btn-primary">Sign in to see my appointments</a>
+                            <a href="{{ route('login') }}" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#login-modal">Sign in to see my appointments</a>
                         @endauth
 
                         <h3 class="h6 mt-4">Common questions</h3>

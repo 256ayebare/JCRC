@@ -12,11 +12,13 @@ class PagesTest extends TestCase
     {
         $this->service(attributes: ['name' => 'General consultation']);
 
-        foreach (['/', '/services', '/how-it-works', '/about', '/contact', '/privacy', '/terms', '/login', '/register', '/forgot-password'] as $url) {
+        foreach (['/', '/services', '/about', '/contact', '/privacy', '/terms', '/login', '/register', '/forgot-password'] as $url) {
             $this->get($url)->assertOk()->assertSee(config('app.name'))->assertDontSee('prototype');
         }
 
         $this->get('/services')->assertSee('General consultation');
+        $this->get('/')->assertSee('How booking works');
+        $this->get('/how-it-works')->assertNotFound();
     }
 
     public function test_facility_details_appear_on_public_pages(): void

@@ -16,6 +16,17 @@ return [
     'name' => env('APP_NAME', 'Laravel'),
 
     /*
+    | The main administrator, created or updated by `php artisan db:seed --class=SuperAdminSeeder`
+    | (also run by `php artisan migrate --seed`). Set these in .env on each computer; they are
+    | never stored in the code.
+    */
+    'super_admin' => [
+        'name' => env('SUPER_ADMIN_NAME', 'System Administrator'),
+        'email' => env('SUPER_ADMIN_EMAIL'),
+        'password' => env('SUPER_ADMIN_PASSWORD'),
+    ],
+
+    /*
     |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------

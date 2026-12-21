@@ -3,10 +3,7 @@
     <div class="auth-shell">
         <aside class="auth-aside" aria-hidden="true">
             <img class="auth-aside-photo" src="{{ asset('images/jcrc-entrance.jpg') }}" alt="" width="810" height="1080">
-            <a class="brand" href="{{ route('home') }}" tabindex="-1">
-                <span class="brand-mark">{{ $facility->initials() }}</span>
-                <span class="brand-name">{{ $facility->name() }}</span>
-            </a>
+            <x-logo light tabindex="-1" />
             <div class="auth-aside-body">
                 <h2>Your clinic appointments, in one place.</h2>
                 <ul>
@@ -23,10 +20,7 @@
 
         <main id="main" class="auth-main" tabindex="-1">
             <div class="auth-top">
-                <a class="brand d-lg-none" href="{{ route('home') }}">
-                    <span class="brand-mark" aria-hidden="true">{{ $facility->initials() }}</span>
-                    <span class="brand-name">{{ $facility->shortName() }}</span>
-                </a>
+                <x-logo class="d-lg-none" />
                 <a href="{{ route('home') }}" class="small text-muted ms-auto"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to website</a>
             </div>
 

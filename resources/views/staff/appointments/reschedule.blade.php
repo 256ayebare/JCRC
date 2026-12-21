@@ -7,7 +7,7 @@
         @csrf
         @method('PUT')
 
-        <x-slot-picker :picker="$picker" :base-url="route('staff.appointments.reschedule', $appointment)" :current="$appointment->starts_at" />
+        <x-time-picker :picker="$picker" :base-url="route('staff.appointments.reschedule', $appointment)" :current="$appointment->starts_at" />
 
         @if ($picker->selected)
             <div class="row mt-4">

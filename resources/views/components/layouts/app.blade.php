@@ -6,23 +6,28 @@
     $roleLabel = $user->isAdmin() ? 'Administrator' : ($user->isStaff() ? 'Scheduling staff' : 'Patient');
     $canSearch = $user->can(Abilities::APPOINTMENTS_VIEW_ALL);
 @endphp
-<x-layouts.base :title="$title" body-class="app-body">
+<x-layouts.base :title="$title" :body-class="'app-body'.($user->isPatient() ? ' has-tabbar' : '')">
     <div class="app-shell">
         <aside class="app-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="app-sidebar" aria-label="Main navigation">
             <div class="sidebar-brand">
-                <a class="brand" href="{{ route('dashboard') }}">
-                    <span class="brand-mark" aria-hidden="true">{{ $facility->initials() }}</span>
-                    <span class="brand-name">{{ $facility->shortName() }}</span>
-                </a>
+                <x-logo light :href="route('dashboard')" />
                 <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#app-sidebar" aria-label="Close menu"></button>
+            </div>
+
+            <div class="jc-side-user">
+                <span class="avatar avatar-lg" aria-hidden="true">{{ $initials }}</span>
+                <span class="min-w-0">
+                    <span class="jc-side-user-name">{{ $user->name }}</span>
+                    <span class="jc-side-user-role">{{ $roleLabel }}</span>
+                </span>
             </div>
 
             <nav class="sidebar-body">
                 @if ($user->isPatient())
                     <ul class="side-nav">
-                        <x-side-link route="patient.dashboard" icon="grid">Overview</x-side-link>
-                        <x-side-link route="patient.book" active="patient.book*" icon="calendar-plus">Book appointment</x-side-link>
-                        <x-side-link route="patient.appointments.index" active="patient.appointments.*" icon="calendar2-week">My appointments</x-side-link>
+                        <x-side-link route="patient.dashboard" icon="house">Dashboard</x-side-link>
+                        <x-side-link route="patient.book" active="patient.book*" icon="calendar-plus">Book Appointment</x-side-link>
+                        <x-side-link route="patient.appointments.index" active="patient.appointments.*" icon="calendar3">My Appointments</x-side-link>
                     </ul>
                 @endif
 
@@ -72,34 +77,26 @@
                     </ul>
                 @endcanany
 
-                <ul class="side-nav mt-auto mb-0">
-                    <x-side-link route="notifications.index" active="notifications.*" icon="bell">Notifications</x-side-link>
-                    <x-side-link route="account" icon="person-gear">Account settings</x-side-link>
+                <ul class="side-nav">
+                    <x-side-link route="notifications.index" active="notifications.*" icon="bell" :count="$unreadCount ?: null">Notifications</x-side-link>
+                    <x-side-link route="account" icon="gear">Account Settings</x-side-link>
                 </ul>
-            </nav>
 
-            <div class="sidebar-footer dropup">
-                <button class="sidebar-user" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <span class="avatar" aria-hidden="true">{{ $initials }}</span>
-                    <span class="sidebar-user-text">
-                        <span class="sidebar-user-name d-block">{{ $user->name }}</span>
-                        <span class="sidebar-user-role d-block">{{ $roleLabel }}</span>
-                    </span>
-                    <i class="bi bi-three-dots-vertical text-muted" aria-hidden="true"></i>
-                </button>
-                <ul class="dropdown-menu w-100">
-                    <li><span class="dropdown-item-text small text-muted text-truncate">{{ $user->email }}</span></li>
-                    <li><a class="dropdown-item" href="{{ route('account') }}">Account settings</a></li>
-                    <li><a class="dropdown-item" href="{{ route('home') }}">Public website</a></li>
-                    <li><hr class="dropdown-divider"></li>
+                <ul class="side-nav jc-side-signout">
                     <li>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
-                            <button type="submit" class="dropdown-item">Sign out</button>
+                            <button type="submit" class="nav-link"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>Sign Out</span></button>
                         </form>
                     </li>
                 </ul>
-            </div>
+            </nav>
+
+            <svg class="jc-side-wave" viewBox="0 0 300 220" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 150 C 80 110, 150 200, 300 60 L300 220 L0 220 Z" />
+                <path d="M0 190 C 90 150, 170 220, 300 110" fill="none" />
+                <path d="M0 120 C 100 90, 160 170, 300 30" fill="none" />
+            </svg>
         </aside>
 
         <div class="app-main">
@@ -115,9 +112,12 @@
                         <input type="search" id="global-search" name="q" class="form-control" placeholder="Search patient, phone or reference" value="{{ request()->routeIs('staff.appointments.index') ? request('q') : '' }}" maxlength="100">
                     </form>
                 @else
-                    <a class="brand d-lg-none" href="{{ route('dashboard') }}">
-                        <span class="brand-name">{{ $facility->shortName() }}</span>
-                    </a>
+                    <x-logo light :href="route('dashboard')" class="d-lg-none jc-topbar-logo" />
+                    <form method="GET" action="{{ route('patient.book') }}" class="topbar-search d-none d-lg-flex" role="search">
+                        <label for="global-search" class="visually-hidden">Search services</label>
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input type="search" id="global-search" name="q" class="form-control" placeholder="Search services, appointments..." value="{{ request()->routeIs('patient.book') ? request('q') : '' }}" maxlength="100">
+                    </form>
                 @endif
 
                 <div class="ms-auto d-flex align-items-center gap-2">
@@ -127,14 +127,21 @@
                             <span class="dot-badge" aria-hidden="true">{{ $unreadCount > 99 ? '99+' : $unreadCount }}</span>
                         @endif
                     </a>
+                    <span class="jc-topbar-divider d-none d-lg-block" aria-hidden="true"></span>
                     <div class="dropdown">
-                        <button class="btn btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
-                            <span class="avatar avatar-sm" aria-hidden="true">{{ $initials }}</span>
+                        <button class="jc-account-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+                            <span class="avatar" aria-hidden="true">{{ $initials }}</span>
+                            <span class="jc-account-text d-none d-xl-block">
+                                <span class="jc-account-name">{{ $user->name }}</span>
+                                <span class="jc-account-role">{{ $roleLabel }}</span>
+                            </span>
+                            <i class="bi bi-chevron-down d-none d-lg-inline" aria-hidden="true"></i>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><span class="dropdown-item-text"><span class="fw-semibold d-block">{{ $user->name }}</span><span class="small text-muted">{{ $user->email }}</span></span></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{{ route('account') }}">Account settings</a></li>
+                            <li><a class="dropdown-item" href="{{ route('home') }}">Public website</a></li>
                             <li>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
@@ -163,4 +170,13 @@
             </footer>
         </div>
     </div>
+
+    @if ($user->isPatient())
+        <nav class="jc-tabbar d-lg-none" aria-label="Quick navigation">
+            <a href="{{ route('patient.dashboard') }}" @class(['active' => request()->routeIs('patient.dashboard')])><i class="bi bi-house" aria-hidden="true"></i><span>Home</span></a>
+            <a href="{{ route('patient.book') }}" @class(['active' => request()->routeIs('patient.book*')])><i class="bi bi-calendar-plus" aria-hidden="true"></i><span>Book</span></a>
+            <a href="{{ route('patient.appointments.index') }}" @class(['active' => request()->routeIs('patient.appointments.*')])><i class="bi bi-calendar3" aria-hidden="true"></i><span>Appointments</span></a>
+            <a href="{{ route('account') }}" @class(['active' => request()->routeIs('account')])><i class="bi bi-person" aria-hidden="true"></i><span>Profile</span></a>
+        </nav>
+    @endif
 </x-layouts.base>

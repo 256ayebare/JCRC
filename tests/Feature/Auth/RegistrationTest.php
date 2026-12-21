@@ -3,6 +3,7 @@
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
+use App\Notifications\WelcomeNotification;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
@@ -39,7 +40,8 @@ class RegistrationTest extends TestCase
         $this->assertSame('1990-05-14', $user->patientProfile->date_of_birth->toDateString());
         $this->assertNotSame('Secret123', $user->password);
         $this->assertNotNull($user->email_verified_at);
-        Notification::assertNothingSent();
+        Notification::assertSentTo($user, WelcomeNotification::class);
+        Notification::assertCount(1);
         $this->assertDatabaseHas('audit_logs', ['event' => 'auth.registered', 'user_id' => $user->id]);
     }
 

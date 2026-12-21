@@ -15,7 +15,7 @@
                         @if ($user->isPatient())
                             <div class="row">
                                 <div class="col-sm-6">
-                                    <x-input name="date_of_birth" type="date" label="Date of birth" :value="$user->patientProfile?->date_of_birth?->toDateString()" bag="updateProfileInformation" required />
+                                    <x-input name="date_of_birth" type="date" data-datepicker data-start-year="{{ now()->year - 30 }}" label="Date of birth" :value="$user->patientProfile?->date_of_birth?->toDateString()" bag="updateProfileInformation" required />
                                 </div>
                                 <div class="col-sm-6">
                                     <x-input name="clinic_number" label="Clinic number (optional)" :value="$user->patientProfile?->clinic_number" bag="updateProfileInformation" help="If you already have one from the facility." />

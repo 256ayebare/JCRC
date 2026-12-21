@@ -72,7 +72,7 @@ class BookingController extends Controller
     {
         $appointment = $booking->book($request->user(), $service, $request->start(), $request->validated('patient_note'), $request->user());
 
-        return redirect()->route('patient.appointments.show', $appointment)->with('success', $appointment->status === AppointmentStatus::Pending
+        return redirect()->route('patient.appointments.show', $appointment)->with('booked', true)->with('success', $appointment->status === AppointmentStatus::Pending
             ? "Request sent. Your reference is {$appointment->reference}. We will notify you when staff have confirmed it."
             : "Appointment booked. Your reference is {$appointment->reference}.");
     }

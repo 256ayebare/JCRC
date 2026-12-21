@@ -1,0 +1,3445 @@
+// ---------------------------------------------------------------------------
+// JCRC design: royal blue brand with golden yellow accents, rounded white panels, soft shadows.
+// Loaded last so it refines the base styles above.
+// ---------------------------------------------------------------------------
+$jc-primary: $primary;
+$jc-deep: #0E3F66;
+$jc-gold: #E5AD28;
+$jc-tint: #e6eef4;
+$jc-tint-line: #cfdde8;
+$jc-navy: #0f1b2d;
+$jc-heading: "Plus Jakarta Sans Variable", "Inter Variable", system-ui, sans-serif;
+$jc-shadow: 0 10px 30px rgba(10, 35, 60, 0.08), 0 1px 3px rgba(10, 35, 60, 0.05);
+$jc-radius: 1.1rem;
+
+// Buttons ------------------------------------------------------------------
+.btn {
+    border-radius: 0.6rem;
+    letter-spacing: -0.005em;
+}
+
+.btn-primary {
+    --bs-btn-bg: #{$jc-primary};
+    --bs-btn-border-color: #{$jc-primary};
+    --bs-btn-hover-bg: #{$jc-deep};
+    --bs-btn-hover-border-color: #{$jc-deep};
+    --bs-btn-active-bg: #{$jc-deep};
+    --bs-btn-active-border-color: #{$jc-deep};
+    --bs-btn-disabled-bg: #{$jc-primary};
+    --bs-btn-disabled-border-color: #{$jc-primary};
+    background-image: linear-gradient(180deg, lighten($jc-primary, 4%), $jc-primary);
+    box-shadow: 0 4px 12px rgba($jc-primary, 0.22);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #{$jc-primary};
+    --bs-btn-border-color: #{$jc-primary};
+    --bs-btn-hover-bg: #{$jc-tint};
+    --bs-btn-hover-color: #{$jc-deep};
+    --bs-btn-hover-border-color: #{$jc-primary};
+    --bs-btn-active-bg: #{$jc-tint};
+    --bs-btn-active-color: #{$jc-deep};
+    border-width: 1.5px;
+}
+
+.jc-btn-wide {
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+    max-width: 20rem;
+}
+
+// Logo ---------------------------------------------------------------------
+.jc-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: $jc-navy;
+    text-decoration: none !important;
+
+    .jc-logo-mark {
+        width: 2.9rem;
+        height: 2.9rem;
+        flex: none;
+    }
+
+    .jc-logo-cross {
+        fill: $jc-primary;
+    }
+
+    .jc-logo-swoosh {
+        stroke: $jc-gold;
+    }
+
+    .jc-logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.05;
+    }
+
+    .jc-logo-short {
+        font-family: $jc-heading;
+        font-weight: 800;
+        font-size: 1.6rem;
+        letter-spacing: -0.02em;
+        color: $jc-primary;
+    }
+
+    .jc-logo-full {
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: $ink-soft;
+        margin-top: 0.15rem;
+    }
+
+    &.is-light {
+        color: #fff;
+
+        .jc-logo-cross { fill: #fff; }
+        .jc-logo-swoosh { stroke: $jc-gold; }
+        .jc-logo-short { color: #fff; }
+        .jc-logo-full { color: rgba(#fff, 0.85); }
+    }
+}
+
+// Public site --------------------------------------------------------------
+.site-body {
+    background: #fff;
+}
+
+.jc-topbar {
+    background: $jc-deep;
+    color: rgba(#fff, 0.92);
+    font-size: 0.85rem;
+    padding: 0.6rem 0;
+
+    a {
+        color: inherit;
+    }
+
+    .bi {
+        color: $jc-gold;
+        margin-right: 0.5rem;
+    }
+
+    padding: 0;
+    overflow: hidden;
+}
+
+// Moving information strip: two copies of the list scroll left in a loop; pauses on hover.
+.jc-ticker {
+    display: flex;
+    width: max-content;
+    animation: jc-ticker 60s linear infinite;
+
+    &:hover {
+        animation-play-state: paused;
+    }
+}
+
+.jc-ticker-list {
+    display: flex;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.6rem 1.75rem;
+        white-space: nowrap;
+        border-right: 1px solid rgba(#fff, 0.18);
+    }
+}
+
+@keyframes jc-ticker {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jc-ticker {
+        animation: none;
+        width: auto;
+        overflow-x: auto;
+    }
+
+    .jc-ticker-list[aria-hidden="true"] {
+        display: none;
+    }
+}
+
+.jc-header {
+    background: rgba(#fff, 0.97);
+
+    .navbar {
+        min-height: 5.25rem;
+    }
+
+    .nav-link {
+        position: relative;
+        font-weight: 550;
+        color: $jc-navy;
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+
+        &.active {
+            color: $jc-primary;
+            font-weight: 700;
+
+            @include media-breakpoint-up(lg) {
+                &::after {
+                    content: "";
+                    position: absolute;
+                    left: 0.85rem;
+                    right: 0.85rem;
+                    bottom: -0.1rem;
+                    height: 3px;
+                    border-radius: 3px;
+                    background: $jc-primary;
+                }
+            }
+        }
+    }
+}
+
+.jc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: $jc-primary;
+    margin-bottom: 0.6rem;
+
+    &::after {
+        content: "";
+        width: 4rem;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.6;
+    }
+
+    &.is-light {
+        color: rgba(#fff, 0.9);
+    }
+}
+
+// Home hero
+.jc-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #eef2f5 0%, #f6f8fa 45%, #fff 100%);
+    padding: 4rem 0 6.5rem;
+
+    @include media-breakpoint-up(lg) {
+        min-height: 32rem;
+        padding: 4.5rem 0 7rem;
+    }
+}
+
+.jc-hero-photo {
+    display: none;
+
+    @include media-breakpoint-up(lg) {
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 52%;
+        background-size: cover;
+        background-position: center top;
+        clip-path: polygon(14% 0, 100% 0, 100% 100%, 36% 100%);
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg, rgba(#eef2f5, 0.95) 0%, rgba(#eef2f5, 0) 32%);
+        }
+    }
+}
+
+.jc-hero-copy {
+    position: relative;
+    max-width: 36rem;
+
+    h1 {
+        font-size: clamp(2.3rem, 4.6vw, 3.6rem);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        color: $jc-navy;
+        margin-bottom: 1.25rem;
+    }
+}
+
+.jc-underline {
+    color: $jc-primary;
+    position: relative;
+    display: inline-block;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0.1em;
+        bottom: -0.12em;
+        height: 0.14em;
+        border-radius: 50%;
+        border-bottom: 0.09em solid $jc-primary;
+        transform: rotate(-2deg);
+    }
+}
+
+.jc-hero-lead {
+    font-size: 1.15rem;
+    color: $ink-soft;
+    margin-bottom: 1.75rem;
+}
+
+.jc-hero-points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.95rem;
+        line-height: 1.3;
+        color: $jc-navy;
+    }
+
+    span {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: $jc-shadow;
+        color: $jc-primary;
+        font-size: 1.3rem;
+    }
+}
+
+// Photos inside the hero and banner (img, because the security policy blocks inline styles)
+.jc-hero-photo img,
+.jc-banner-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.jc-hero-photo::before,
+.jc-banner-photo::before {
+    z-index: 1;
+}
+
+// Services strip overlapping the hero
+.jc-strip {
+    position: relative;
+    margin-top: -4rem;
+    z-index: 2;
+}
+
+.jc-strip-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+
+    @include media-breakpoint-down(sm) {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+    }
+}
+
+.jc-strip-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+    padding: 1.1rem 1.15rem;
+    background: #fff;
+    border: 1px solid #e3e8ec;
+    border-radius: $jc-radius;
+    box-shadow: $jc-shadow;
+    color: $jc-navy;
+    text-decoration: none !important;
+    transition: transform 0.15s, box-shadow 0.15s;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 36px rgba(10, 35, 60, 0.13);
+    }
+
+    .svc-icon {
+        width: 3rem;
+        height: 3rem;
+        border-radius: 0.85rem;
+    }
+
+    > .min-w-0 {
+        flex: 1;
+    }
+
+    .jc-strip-title {
+        display: block;
+        font-family: $jc-heading;
+        font-weight: 750;
+        font-size: 1rem;
+        line-height: 1.3;
+    }
+
+    .jc-strip-text {
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin: 0.15rem 0 0.45rem;
+        font-size: 0.85rem;
+        color: $ink-soft;
+        line-height: 1.4;
+    }
+
+    .jc-strip-next {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 2rem;
+        background: $jc-tint;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: $jc-primary;
+        white-space: nowrap;
+    }
+
+    .jc-strip-arrow {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background: $jc-tint;
+        color: $jc-primary;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    &:hover .jc-strip-arrow {
+        background: $jc-primary;
+        color: #fff;
+    }
+
+    @include media-breakpoint-down(sm) {
+        gap: 0.8rem;
+        padding: 0.85rem 0.9rem;
+
+        .svc-icon {
+            width: 2.6rem;
+            height: 2.6rem;
+            font-size: 1.35rem;
+        }
+
+        .jc-strip-title {
+            margin-bottom: 0.3rem;
+        }
+
+        .jc-strip-text {
+            display: none;
+        }
+    }
+}
+
+// Service icons
+.svc-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 0.9rem;
+    background: $jc-tint;
+    color: $jc-primary;
+    font-size: 1.6rem;
+
+    svg {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+
+    &.is-plain {
+        background: transparent;
+        width: 2.6rem;
+        height: 2.6rem;
+        font-size: 2rem;
+
+        svg {
+            width: 2.3rem;
+            height: 2.3rem;
+        }
+    }
+
+    &.is-bare {
+        width: 1.25rem;
+        height: 1.25rem;
+        background: none;
+        font-size: 1.1rem;
+        border-radius: 0;
+
+        svg {
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+    }
+}
+
+// Services page banner
+.jc-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(100deg, $jc-deep 0%, #0b375a 55%, #0e416a 100%);
+    color: #fff;
+    padding: 3rem 0;
+
+    @include media-breakpoint-up(lg) {
+        padding: 3.5rem 0;
+        min-height: 14rem;
+    }
+
+    h1 {
+        color: #fff;
+        font-size: clamp(2rem, 3.6vw, 2.9rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.75rem;
+    }
+
+    p {
+        max-width: 36rem;
+        font-size: 1.1rem;
+        color: rgba(#fff, 0.88);
+        margin: 0;
+    }
+
+    .container {
+        z-index: 1;
+    }
+}
+
+.jc-banner-photo {
+    display: none;
+
+    @include media-breakpoint-up(lg) {
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 44%;
+        background-size: cover;
+        background-position: center;
+        clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 30%;
+            background: linear-gradient(110deg, rgba($jc-gold, 0.55), rgba($jc-gold, 0) 70%);
+        }
+    }
+}
+
+.jc-section-title {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: $jc-navy;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+}
+
+// Search field
+.jc-search {
+    position: relative;
+    width: 100%;
+    max-width: 24rem;
+
+    .bi {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $muted;
+        pointer-events: none;
+    }
+
+    .form-control {
+        padding: 0.7rem 1rem 0.7rem 2.6rem;
+        border-radius: 0.65rem;
+        border-color: #d5dbdf;
+        background: #fff;
+    }
+}
+
+// Service cards with photo
+.jc-svc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+    border: 1px solid #e3e8ec;
+    border-radius: $jc-radius;
+    box-shadow: $jc-shadow;
+    padding: 0.65rem;
+    gap: 1.25rem;
+
+    @include media-breakpoint-up(sm) {
+        flex-direction: row;
+    }
+
+    .jc-svc-photo {
+        flex: none;
+        width: 100%;
+        height: 12rem;
+        object-fit: cover;
+        border-radius: 0.8rem;
+
+        @include media-breakpoint-up(sm) {
+            width: 14rem;
+            height: auto;
+            min-height: 12rem;
+        }
+    }
+
+    .jc-svc-body {
+        flex: 1;
+        min-width: 0;
+        padding: 0.6rem 0.75rem 0.6rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+
+        @include media-breakpoint-down(sm) {
+            padding: 0 0.5rem 0.75rem;
+        }
+    }
+
+    h3 {
+        font-size: 1.2rem;
+        font-weight: 750;
+        color: $jc-navy;
+        margin-bottom: 0.25rem;
+    }
+
+    p {
+        color: $ink-soft;
+        margin: 0;
+        font-size: 0.92rem;
+    }
+
+    &.is-compact .jc-svc-photo {
+        @include media-breakpoint-up(sm) {
+            width: 11rem;
+        }
+    }
+}
+
+.jc-svc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0;
+    font-size: 0.88rem;
+    color: $jc-navy;
+
+    span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+
+        & + span {
+            margin-left: 0.85rem;
+            padding-left: 0.85rem;
+            border-left: 1px solid #cfd4d8;
+        }
+    }
+
+    .bi {
+        color: $jc-primary;
+    }
+}
+
+.jc-svc-next {
+    font-size: 0.82rem !important;
+    font-weight: 600;
+    color: $jc-primary !important;
+
+    .bi {
+        margin-right: 0.35rem;
+    }
+}
+
+.jc-hours {
+    font-size: 0.85rem;
+
+    summary {
+        color: $jc-primary;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    table {
+        margin-top: 0.5rem;
+    }
+}
+
+// Home sections
+.section-head .jc-eyebrow {
+    margin-bottom: 0.4rem;
+}
+
+.step-card .step-number {
+    background: $jc-primary;
+    color: #fff;
+}
+
+.jc-assure {
+    display: flex;
+    gap: 1rem;
+    height: 100%;
+    padding: 1.25rem;
+    border-radius: $jc-radius;
+    background: #f5f8fa;
+    border: 1px solid #e3e8ec;
+
+    > span {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 0.75rem;
+        background: $jc-tint;
+        color: $jc-primary;
+        font-size: 1.25rem;
+    }
+
+    h3 {
+        font-size: 1rem;
+        font-weight: 750;
+        margin-bottom: 0.3rem;
+    }
+
+    p {
+        font-size: 0.88rem;
+        color: $ink-soft;
+        margin: 0;
+    }
+}
+
+.cta-band {
+    background: linear-gradient(110deg, $jc-deep, #0d416a);
+}
+
+.jc-footer {
+    background: $jc-deep;
+    color: rgba(#fff, 0.78);
+
+    h2 {
+        color: #fff;
+    }
+
+    a {
+        color: rgba(#fff, 0.85);
+    }
+
+    .footer-bottom {
+        border-top-color: rgba(#fff, 0.12);
+        color: rgba(#fff, 0.6);
+    }
+}
+
+.page-intro {
+    background: linear-gradient(100deg, $jc-deep, #0d416a);
+    border: 0;
+
+    h1 {
+        color: #fff;
+    }
+
+    p {
+        color: rgba(#fff, 0.85);
+    }
+}
+
+// Signed-in area -----------------------------------------------------------
+.app-body {
+    background: #f3f5f6;
+}
+
+.app-sidebar {
+    --bs-offcanvas-bg: #{$jc-deep};
+    background: linear-gradient(180deg, #0a3251 0%, $jc-deep 100%) !important;
+    border-right: 0;
+    overflow: hidden;
+
+    .sidebar-brand {
+        height: auto;
+        padding: 1.5rem 1.4rem 1.25rem;
+        border-bottom: 1px solid rgba(#fff, 0.12);
+        margin: 0 1rem;
+        padding-left: 0.4rem;
+        padding-right: 0;
+    }
+
+    .jc-logo-short {
+        font-size: 1.75rem;
+    }
+
+    .sidebar-body {
+        position: relative;
+        z-index: 1;
+        padding: 1rem 1rem 1rem;
+    }
+
+    .side-nav {
+        margin-bottom: 0.75rem;
+
+        .nav-link {
+            padding: 0.75rem 0.9rem;
+            border-radius: 0.7rem;
+            font-size: 0.98rem;
+            font-weight: 550;
+            color: rgba(#fff, 0.92);
+            gap: 0.9rem;
+            width: 100%;
+            border: 0;
+            background: transparent;
+            text-align: left;
+
+            .bi {
+                font-size: 1.2rem;
+                color: rgba(#fff, 0.9);
+            }
+
+            &:hover {
+                background: rgba(#fff, 0.08);
+            }
+
+            &.active {
+                background: linear-gradient(90deg, #1b598a, #164e7a);
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+                color: #fff;
+                font-weight: 650;
+
+                .bi {
+                    color: #fff;
+                }
+            }
+        }
+
+        .side-nav-label {
+            color: rgba(#fff, 0.5);
+            padding-left: 0.9rem;
+        }
+    }
+
+    .jc-side-signout {
+        margin-top: 0.25rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(#fff, 0.12);
+    }
+}
+
+.jc-count {
+    margin-left: auto;
+    min-width: 1.45rem;
+    height: 1.45rem;
+    padding: 0 0.4rem;
+    border-radius: 1rem;
+    background: #e5303e;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jc-side-user {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0 1rem;
+    padding: 1.25rem 0.4rem;
+    border-bottom: 1px solid rgba(#fff, 0.12);
+    color: #fff;
+
+    .jc-side-user-name {
+        display: block;
+        font-family: $jc-heading;
+        font-weight: 700;
+        font-size: 1.05rem;
+        line-height: 1.2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .jc-side-user-role {
+        display: block;
+        color: rgba(#fff, 0.75);
+        font-size: 0.88rem;
+    }
+}
+
+.avatar {
+    background: $jc-tint;
+    color: $jc-primary;
+    font-family: $jc-heading;
+    font-weight: 750;
+
+    &.avatar-lg {
+        width: 3.6rem;
+        height: 3.6rem;
+        font-size: 1.15rem;
+        background: #fff;
+        color: $jc-primary;
+        box-shadow: 0 0 0 3px rgba(#fff, 0.25);
+    }
+}
+
+.jc-side-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 13rem;
+    pointer-events: none;
+
+    path:first-child {
+        fill: rgba($jc-gold, 0.12);
+    }
+
+    path + path {
+        stroke: rgba($jc-gold, 0.35);
+        stroke-width: 1.5;
+    }
+}
+
+.app-topbar {
+    height: 4.75rem;
+    background: rgba(#fff, 0.95);
+    border-bottom: 1px solid #e6e9ec;
+
+    @include media-breakpoint-down(lg) {
+        background: linear-gradient(90deg, #0a3251, $jc-deep);
+        border-bottom: 0;
+
+        .btn-icon,
+        .jc-account-btn {
+            color: #fff;
+        }
+
+        .btn-icon:hover {
+            background: rgba(#fff, 0.1);
+        }
+    }
+
+    .topbar-search {
+        max-width: 33rem;
+
+        .form-control {
+            padding-top: 0.65rem;
+            padding-bottom: 0.65rem;
+            padding-left: 2.6rem;
+            border-radius: 0.6rem;
+            background: #fff;
+            border: 1px solid #d8dce0;
+        }
+
+        .bi {
+            left: 1rem;
+            font-size: 1.05rem;
+        }
+    }
+
+    .btn-icon .bi {
+        font-size: 1.35rem;
+    }
+
+    .dot-badge {
+        background: #e5303e;
+    }
+}
+
+.jc-topbar-logo {
+    .jc-logo-mark {
+        width: 2.2rem;
+        height: 2.2rem;
+    }
+
+    .jc-logo-short {
+        font-size: 1.3rem;
+    }
+
+    .jc-logo-full {
+        font-size: 0.64rem;
+        white-space: nowrap;
+    }
+}
+
+.jc-topbar-divider {
+    width: 1px;
+    height: 2rem;
+    background: #d8dce0;
+    margin: 0 0.5rem;
+}
+
+.jc-account-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.3rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: transparent;
+    color: $jc-navy;
+    text-align: left;
+
+    .avatar {
+        width: 2.75rem;
+        height: 2.75rem;
+        font-size: 0.95rem;
+    }
+
+    .jc-account-name {
+        display: block;
+        font-weight: 700;
+        font-size: 0.92rem;
+        line-height: 1.2;
+    }
+
+    .jc-account-role {
+        display: block;
+        font-size: 0.8rem;
+        color: $muted;
+    }
+}
+
+.app-content {
+    @include media-breakpoint-up(lg) {
+        padding: 1.75rem 2.5rem 3rem;
+    }
+}
+
+// Breadcrumbs and titles
+.jc-crumbs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+
+    ol {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        padding: 0;
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    li + li::before {
+        content: "\203A";
+        margin: 0 0.6rem;
+        color: $muted;
+    }
+
+    a {
+        color: $ink-soft;
+    }
+
+    [aria-current] {
+        color: $jc-navy;
+        font-weight: 600;
+    }
+
+    .page-back {
+        margin: 0;
+    }
+}
+
+.page-header h1,
+.jc-title {
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 800;
+    color: $jc-primary;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.3rem;
+}
+
+.page-header p,
+.jc-subtitle {
+    font-size: 1.05rem;
+    color: $ink-soft;
+    margin-bottom: 0;
+}
+
+.jc-book-head {
+    margin-bottom: 1.5rem;
+}
+
+// Booking steps
+.jc-stepper {
+    list-style: none;
+    display: flex;
+    padding: 0;
+    margin: 0 auto 2rem;
+    max-width: 62rem;
+
+    li {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.6rem;
+        color: $ink-soft;
+        font-size: 0.95rem;
+
+        // Connector to the next step
+        &:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 1.5rem;
+            left: calc(50% + 2rem);
+            right: calc(-50% + 2rem);
+            height: 2px;
+            background: #c9cfd3;
+        }
+
+        &.done:not(:last-child)::after {
+            background: $jc-primary;
+        }
+    }
+
+    .jc-step-dot {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        border: 1.5px solid #b9bfc4;
+        background: #fff;
+        color: $ink-soft;
+        font-size: 1.25rem;
+    }
+
+    .done .jc-step-dot {
+        background: $jc-primary;
+        border-color: $jc-primary;
+        color: #fff;
+    }
+
+    .current {
+        color: $jc-primary;
+        font-weight: 700;
+
+        .jc-step-dot {
+            background: linear-gradient(180deg, #135080, $jc-primary);
+            border-color: $jc-primary;
+            color: #fff;
+            box-shadow: 0 0 0 6px rgba($jc-gold, 0.18);
+        }
+    }
+}
+
+// Panels (white rounded cards)
+.jc-panel {
+    background: #fff;
+    border: 1px solid #e6e9ec;
+    border-radius: $jc-radius;
+    box-shadow: $jc-shadow;
+    padding: 1.5rem;
+
+    @include media-breakpoint-up(md) {
+        padding: 1.75rem 1.75rem;
+    }
+
+    > .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.1rem 1.5rem;
+        font-family: $jc-heading;
+        font-weight: 750;
+        font-size: 1.05rem;
+        border-bottom: 1px solid #edeff1;
+        background: transparent;
+        border-radius: $jc-radius $jc-radius 0 0;
+    }
+}
+
+.jc-panel-head {
+    margin-bottom: 1.5rem;
+
+    h2 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: $jc-navy;
+        letter-spacing: -0.015em;
+        margin-bottom: 0.2rem;
+    }
+
+    p {
+        color: $ink-soft;
+        margin: 0;
+    }
+}
+
+.jc-head-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 0.9rem;
+    background: $jc-tint;
+    color: $jc-primary;
+    font-size: 1.6rem;
+}
+
+.jc-panel-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #edeff1;
+
+    .btn {
+        min-width: 9rem;
+        padding: 0.75rem 1.5rem;
+    }
+}
+
+.jc-card-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: $jc-navy;
+    margin-bottom: 1rem;
+}
+
+.jc-label {
+    font-size: 1.05rem;
+    font-weight: 750;
+    color: $jc-navy;
+    margin-bottom: 0.85rem;
+}
+
+// Calendar
+.jc-cal {
+    border: 1px solid #e3e6e9;
+    border-radius: 0.9rem;
+    padding: 0.75rem 0.6rem 0.6rem;
+    box-shadow: 0 2px 8px rgba(10, 35, 60, 0.04);
+
+    .calendar {
+        th {
+            text-transform: none;
+            font-size: 0.85rem;
+            color: $jc-navy;
+            font-weight: 550;
+        }
+
+        .day {
+            padding: 0.55rem 0;
+            border-radius: 0.55rem;
+            color: #a3adb2;
+            font-size: 0.95rem;
+        }
+
+        a.day {
+            color: $jc-navy;
+            background: transparent;
+            font-weight: 600;
+            border: 1.5px solid transparent;
+
+            &:hover,
+            &:focus-visible {
+                background: $jc-tint;
+                border-color: $jc-tint-line;
+            }
+        }
+
+        .day.today:not(.selected) {
+            border: 1.5px solid #8fb4d1;
+            background: #f1f6fa;
+        }
+
+        .day.selected {
+            background: linear-gradient(180deg, #135080, $jc-primary);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba($jc-primary, 0.3);
+        }
+    }
+}
+
+.jc-cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25rem 0.5rem 0.6rem;
+
+    h4 {
+        font-size: 1.05rem;
+        font-weight: 750;
+        margin: 0;
+        color: $jc-navy;
+    }
+}
+
+.jc-cal-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    color: $jc-navy;
+
+    &:hover {
+        background: $jc-tint;
+        text-decoration: none;
+    }
+
+    &.disabled {
+        color: #c3c8cc;
+    }
+}
+
+// Time slots
+.jc-slots-legend {
+    font-size: 0.85rem;
+    color: $muted;
+    margin-bottom: 0.75rem;
+}
+
+[data-slot-picker] .slot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+
+    @include media-breakpoint-up(xxl) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.slot {
+    padding: 0.75rem 0.25rem;
+    border: 1px solid #d5d9dd;
+    border-radius: 0.6rem;
+    font-weight: 550;
+    font-size: 1rem;
+    color: $jc-navy;
+    box-shadow: 0 1px 2px rgba(10, 35, 60, 0.05);
+
+    &:hover,
+    &:focus-visible {
+        border-color: $jc-primary;
+        color: $jc-primary;
+    }
+
+    &.is-selected {
+        background: linear-gradient(180deg, #135080, $jc-primary);
+        border-color: $jc-primary;
+        color: #fff;
+        box-shadow: 0 4px 10px rgba($jc-primary, 0.3);
+
+        small {
+            color: rgba(#fff, 0.85);
+        }
+    }
+}
+
+.btn-check:checked + .slot {
+    background: linear-gradient(180deg, #135080, $jc-primary);
+    border-color: $jc-primary;
+}
+
+.jc-empty-slots {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    border: 1px dashed #d5d9dd;
+    border-radius: 0.9rem;
+    color: $ink-soft;
+
+    .bi {
+        font-size: 2rem;
+        color: $jc-primary;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+}
+
+// Notes and info boxes
+.jc-note {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.9rem 1.1rem;
+    border-radius: 0.75rem;
+    background: #eaf1f6;
+    color: $jc-navy;
+
+    .bi {
+        color: $jc-primary;
+        font-size: 1.2rem;
+    }
+}
+
+.jc-info {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    padding: 1.1rem 1.25rem;
+    border-radius: 0.9rem;
+    background: #edf3fd;
+    border: 1px solid #dce7fa;
+    color: $jc-navy;
+
+    > .bi {
+        color: #2a5fc9;
+        font-size: 1.3rem;
+        line-height: 1.3;
+    }
+
+    h3 {
+        font-size: 1.05rem;
+        font-weight: 750;
+        margin-bottom: 0.3rem;
+    }
+
+    a {
+        color: $jc-primary;
+        text-decoration: underline;
+    }
+}
+
+.jc-notes {
+    margin: 1.5rem 0;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.9rem;
+    background: #eaf1f6;
+    border: 1px solid $jc-tint-line;
+
+    h3 {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1.05rem;
+        font-weight: 750;
+        color: $jc-primary;
+        margin-bottom: 0.6rem;
+    }
+
+    ul {
+        margin: 0;
+        padding-left: 1.25rem;
+
+        li {
+            margin-bottom: 0.3rem;
+
+            &::marker {
+                color: $jc-primary;
+            }
+        }
+    }
+}
+
+.jc-agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-left: 0;
+    margin-bottom: 0;
+
+    .form-check-input {
+        float: none;
+        flex: none;
+        margin-left: 0 !important;
+    }
+
+    .form-check-input {
+        width: 1.35rem;
+        height: 1.35rem;
+        margin-top: 0.1rem;
+        margin-right: 0.6rem;
+        border-color: $jc-primary;
+
+        &:checked {
+            background-color: $jc-primary;
+        }
+    }
+
+    a {
+        color: $jc-primary;
+        text-decoration: underline;
+    }
+}
+
+// Detail rows with icons (summary, review, confirmation)
+.jc-rows {
+    margin: 0;
+
+    > div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid #e8ebed;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+
+    dt {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        font-weight: 450;
+        color: $ink-soft;
+        margin: 0;
+
+        > .bi {
+            font-size: 1.15rem;
+            color: $jc-navy;
+            width: 1.25rem;
+            text-align: center;
+        }
+
+        .svc-icon {
+            color: $jc-navy;
+        }
+    }
+
+    dd {
+        margin: 0;
+        font-weight: 700;
+        color: $jc-navy;
+        text-align: right;
+    }
+
+    &.is-boxed {
+        padding: 0.25rem 1.25rem;
+        border: 1px solid #e6e9ec;
+        border-radius: 0.9rem;
+        box-shadow: 0 2px 8px rgba(10, 35, 60, 0.04);
+    }
+}
+
+// Booking summary
+.jc-summary {
+    h2 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: $jc-navy;
+        margin-bottom: 1.1rem;
+    }
+
+    h3 {
+        font-size: 1.1rem;
+        font-weight: 750;
+        margin-bottom: 0.2rem;
+    }
+
+    p {
+        color: $ink-soft;
+        font-size: 0.92rem;
+        margin: 0;
+    }
+}
+
+.jc-summary-photo {
+    width: 100%;
+    height: 9.5rem;
+    object-fit: cover;
+    border-radius: 0.8rem;
+    margin-bottom: 1.25rem;
+}
+
+.jc-photo-card img,
+.jc-next-photo {
+    display: block;
+    width: 100%;
+    height: 14rem;
+    object-fit: cover;
+    border-radius: $jc-radius;
+}
+
+.jc-next-photo {
+    border-radius: 0;
+}
+
+// Confirmation
+.jc-success {
+    text-align: center;
+    padding: 2rem 1.5rem 1.5rem;
+    margin: -0.25rem -0.25rem 1.5rem;
+    border-radius: 0.9rem;
+    background: linear-gradient(180deg, #e4edf4, #f3f7fa);
+
+    h2 {
+        font-size: clamp(1.5rem, 2.6vw, 2rem);
+        font-weight: 800;
+        color: $jc-primary;
+        margin: 1rem 0 0.5rem;
+    }
+
+    > p {
+        max-width: 34rem;
+        margin: 0 auto 1.25rem;
+        color: $ink-soft;
+        font-size: 1.05rem;
+    }
+}
+
+.jc-success-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 5rem;
+    height: 5rem;
+    color: #fff;
+    font-size: 2.6rem;
+    background: $jc-primary;
+    // Scalloped seal shape
+    clip-path: polygon(50% 0%, 61% 8%, 75% 6%, 80% 19%, 93% 25%, 91% 39%, 100% 50%, 91% 61%, 93% 75%, 80% 81%, 75% 94%, 61% 92%, 50% 100%, 39% 92%, 25% 94%, 20% 81%, 7% 75%, 9% 61%, 0% 50%, 9% 39%, 7% 25%, 20% 19%, 25% 6%, 39% 8%);
+}
+
+.jc-ref {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 0.9rem 4rem;
+    background: #fff;
+    border: 1px solid #e2e7eb;
+    border-radius: 0.8rem;
+
+    .jc-ref-label {
+        font-size: 0.92rem;
+        color: $jc-navy;
+    }
+
+    .jc-ref-code {
+        font-family: $jc-heading;
+        font-size: clamp(1.6rem, 3vw, 2.1rem);
+        font-weight: 800;
+        color: $jc-navy;
+        letter-spacing: 0.02em;
+    }
+}
+
+.jc-ref-copy {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.6rem;
+    border: 1.5px solid #9dbbd3;
+    background: #fff;
+    color: $jc-primary;
+    font-size: 1.15rem;
+
+    &:hover {
+        background: $jc-tint;
+    }
+
+    &.is-copied {
+        background: $jc-primary;
+        color: #fff;
+    }
+}
+
+.jc-next-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+        display: flex;
+        gap: 1rem;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid #e8ebed;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+
+    span {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 0.75rem;
+        background: $jc-tint;
+        color: $jc-primary;
+        font-size: 1.3rem;
+    }
+
+    strong {
+        display: block;
+        color: $jc-navy;
+        margin-bottom: 0.15rem;
+    }
+
+    div {
+        font-size: 0.9rem;
+        color: $ink-soft;
+    }
+}
+
+// Patient dashboard
+.jc-welcome {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    border-radius: $jc-radius;
+    background: linear-gradient(110deg, #eef2f6 0%, #f7f9fb 60%, #e7eef3 100%);
+    border: 1px solid #e0e6eb;
+    box-shadow: $jc-shadow;
+}
+
+.jc-welcome-copy {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 1.75rem;
+
+    @include media-breakpoint-up(md) {
+        padding: 2.25rem 2.5rem;
+    }
+
+    h1 {
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        font-weight: 800;
+        color: $jc-navy;
+        margin-bottom: 0.5rem;
+    }
+}
+
+.jc-welcome-date {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: $jc-primary;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+}
+
+.jc-welcome-hello {
+    font-size: 1.25rem;
+    color: $jc-navy;
+    margin-bottom: 0;
+}
+
+.jc-welcome-text {
+    color: $ink-soft;
+    max-width: 30rem;
+    margin-bottom: 1.5rem;
+}
+
+.jc-welcome-photo {
+    display: none;
+
+    @include media-breakpoint-up(md) {
+        display: block;
+        width: 34%;
+        max-width: 20rem;
+        object-fit: cover;
+        object-position: top;
+        mask-image: linear-gradient(90deg, transparent 0, #000 25%);
+    }
+}
+
+.jc-book-banner {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    max-width: 34rem;
+    padding: 1.1rem 1.4rem;
+    border-radius: 0.9rem;
+    background: linear-gradient(100deg, $jc-primary, #0f446e);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba($jc-primary, 0.3);
+    text-decoration: none !important;
+    transition: transform 0.15s;
+
+    &:hover {
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+    > .bi:first-child {
+        font-size: 2.3rem;
+    }
+
+    .jc-book-banner-title {
+        display: block;
+        font-family: $jc-heading;
+        font-weight: 750;
+        font-size: 1.3rem;
+    }
+
+    .jc-book-banner-text {
+        display: block;
+        color: rgba(#fff, 0.85);
+    }
+
+    .jc-book-banner-go {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 50%;
+        background: #fff;
+        color: $jc-primary;
+    }
+}
+
+.jc-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.jc-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.35rem;
+    padding: 1.25rem 0.75rem;
+    background: #fff;
+    border: 1px solid #e6e9ec;
+    border-radius: $jc-radius;
+    box-shadow: $jc-shadow;
+    color: $jc-navy;
+    text-decoration: none !important;
+    transition: transform 0.15s;
+
+    &:hover {
+        transform: translateY(-2px);
+        color: $jc-navy;
+    }
+
+    .jc-tile-icon {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 3.25rem;
+        height: 3.25rem;
+        border-radius: 0.9rem;
+        background: $jc-tint;
+        color: $jc-primary;
+        font-size: 1.5rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .jc-tile-dot {
+        position: absolute;
+        top: 0.55rem;
+        right: 0.6rem;
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+        background: #e5303e;
+    }
+
+    .jc-tile-label {
+        font-weight: 650;
+    }
+
+    .jc-tile-count {
+        font-size: 0.8rem;
+        color: $muted;
+    }
+}
+
+.jc-next {
+    position: relative;
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+    padding: 1.25rem;
+    border: 1px solid #e3e7eb;
+    border-radius: 0.9rem;
+    color: $jc-navy;
+    text-decoration: none !important;
+
+    &:hover {
+        border-color: $jc-tint-line;
+        background: #f8fafc;
+        color: $jc-navy;
+    }
+
+    .jc-next-body {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+
+        .bi {
+            color: $jc-navy;
+            margin-right: 0.55rem;
+        }
+    }
+
+    .jc-next-title {
+        font-family: $jc-heading;
+        font-weight: 750;
+        font-size: 1.15rem;
+        margin-bottom: 0.15rem;
+    }
+
+    .jc-next-side {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: space-between;
+        align-self: stretch;
+        gap: 1rem;
+
+        > .bi {
+            font-size: 1.2rem;
+        }
+
+        @include media-breakpoint-down(sm) {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+
+            > .bi {
+                display: none;
+            }
+        }
+    }
+
+    @include media-breakpoint-down(sm) {
+        padding: 1rem;
+
+        .jc-next-title {
+            margin-right: 5.5rem;
+        }
+    }
+}
+
+.jc-quick {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: 0.9rem;
+    font-weight: 650;
+    font-size: 1.02rem;
+    text-decoration: none !important;
+
+    .bi {
+        font-size: 1.75rem;
+    }
+
+    &.is-green {
+        background: #e8eff5;
+        color: $jc-deep;
+
+        .bi {
+            color: $jc-primary;
+        }
+
+        &:hover {
+            background: #dce7f0;
+        }
+    }
+
+    &.is-rose {
+        background: #fceaee;
+        color: #5a1220;
+
+        .bi {
+            color: #d22f4a;
+        }
+
+        &:hover {
+            background: #f9dde3;
+        }
+    }
+}
+
+.jc-notif {
+    display: flex;
+    gap: 0.9rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #edeff1;
+
+    &:last-child {
+        border-bottom: 0;
+    }
+}
+
+.jc-notif-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 0.7rem;
+    background: $jc-tint;
+    color: $jc-primary;
+}
+
+// Status badges in the brand palette
+.status-badge {
+    border-radius: 2rem;
+    padding: 0.3rem 0.75rem;
+}
+
+.status-confirmed {
+    background: $jc-primary;
+    color: #fff;
+    border-color: $jc-primary;
+}
+
+// Cards used across staff and admin pages pick up the softer look.
+.card {
+    border-radius: $jc-radius;
+    border-color: #e6e9ec;
+    box-shadow: $jc-shadow;
+}
+
+.card-header:first-child {
+    border-radius: $jc-radius $jc-radius 0 0;
+}
+
+.dash-hero {
+    background: linear-gradient(110deg, $jc-deep, #0d416a) !important;
+}
+
+// Sign-in pages
+.auth-aside::after {
+    background: linear-gradient(180deg, rgba($jc-deep, 0.55) 0%, rgba($jc-deep, 0.92) 100%) !important;
+}
+
+// Phone tab bar (patients)
+.jc-tabbar {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 1030;
+    display: flex;
+    justify-content: space-around;
+    padding: 0.45rem;
+    background: #fff;
+    border: 1px solid #e3e7eb;
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px rgba(10, 35, 60, 0.18);
+
+    a {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.15rem;
+        padding: 0.45rem 0.25rem;
+        border-radius: 0.9rem;
+        color: $jc-navy;
+        font-size: 0.75rem;
+        font-weight: 550;
+        text-decoration: none !important;
+
+        .bi {
+            font-size: 1.35rem;
+        }
+
+        &.active {
+            background: $jc-primary;
+            color: #fff;
+        }
+    }
+}
+
+.has-tabbar .app-footer {
+    @include media-breakpoint-down(lg) {
+        padding-bottom: 6.5rem;
+    }
+}
+
+// Full-width footer buttons on phones
+@include media-breakpoint-down(sm) {
+    .jc-panel-foot .btn {
+        flex: 1 1 100%;
+    }
+}
+
+// Original JCRC entrance photo: keep the sign in view wherever it is cropped.
+.jc-banner-photo img { object-position: center 42%; }
+.jc-photo-card img,
+.jc-next-photo { object-position: center 35%; }
+.jc-welcome-photo { object-position: center 30%; }
+
+// Service cards without photos
+.jc-svc-card {
+    padding: 1.5rem;
+
+    .jc-svc-body {
+        padding: 0;
+    }
+}
+
+// How it works (home page section)
+.jc-how {
+    background: #f5f8fa;
+    border-top: 1px solid #e3e8ec;
+    border-bottom: 1px solid #e3e8ec;
+    scroll-margin-top: 5.5rem;
+
+    &:focus {
+        outline: none;
+    }
+}
+
+.jc-how-steps {
+    list-style: none;
+    counter-reset: how;
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    margin: 0 0 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+
+    li {
+        counter-increment: how;
+        position: relative;
+        padding: 1.5rem 1.25rem 1.35rem;
+        background: #fff;
+        border: 1px solid #e3e8ec;
+        border-radius: $jc-radius;
+        box-shadow: $jc-shadow;
+
+        &::before {
+            content: counter(how);
+            position: absolute;
+            top: 1.1rem;
+            right: 1.25rem;
+            font-family: $jc-heading;
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: #d3dee7;
+        }
+    }
+
+    h3 {
+        font-size: 1.05rem;
+        font-weight: 750;
+        color: $jc-navy;
+        margin: 1rem 0 0.4rem;
+    }
+
+    p {
+        font-size: 0.9rem;
+        color: $ink-soft;
+        margin: 0;
+    }
+}
+
+.jc-how-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.85rem;
+    background: $jc-primary;
+    color: #fff;
+    font-size: 1.35rem;
+}
+
+.jc-statuses {
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid #e3e8ec;
+    border-radius: $jc-radius;
+
+    h3 {
+        font-size: 1.15rem;
+        font-weight: 750;
+        margin-bottom: 1rem;
+    }
+
+    dl {
+        display: grid;
+        gap: 0.9rem 2rem;
+        margin: 0;
+
+        @include media-breakpoint-up(md) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        > div {
+            display: flex;
+            gap: 0.9rem;
+            align-items: flex-start;
+        }
+    }
+
+    dt {
+        flex: none;
+        width: 7.5rem;
+    }
+
+    dd {
+        margin: 0;
+        font-size: 0.9rem;
+        color: $ink-soft;
+    }
+}
+
+// Sign-in and sign-up pop-ups: photo panel on the left, form on the right (like the sign-in page)
+.jc-auth-modal {
+    .modal-content {
+        border: 0;
+        border-radius: 1.25rem;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(5, 20, 40, 0.45);
+    }
+
+    .modal-dialog.modal-lg {
+        @include media-breakpoint-up(lg) {
+            max-width: 920px;
+        }
+    }
+
+    .modal-dialog.modal-xl {
+        @include media-breakpoint-up(xl) {
+            max-width: 1120px;
+        }
+    }
+}
+
+.modal-backdrop.show {
+    opacity: 0.65;
+}
+
+.jc-auth-split {
+    flex-direction: row;
+
+    @include media-breakpoint-up(lg) {
+        max-height: calc(100vh - 3.5rem);
+    }
+}
+
+.jc-modal-aside {
+    display: none;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    flex: 0 0 42%;
+    padding: 2.25rem 2.5rem;
+    color: rgba(#fff, 0.9);
+    background: $jc-deep;
+
+    @include media-breakpoint-up(lg) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .jc-modal-aside-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 25%;
+        z-index: -2;
+        transform-origin: 50% 35%;
+        animation: auth-photo-zoom 14s ease-in-out infinite alternate;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
+    // Green fade: light over the sign, solid behind the text.
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+            linear-gradient(180deg,
+                rgba($jc-deep, 0.8) 0%,
+                rgba($jc-deep, 0.15) 22%,
+                rgba($jc-deep, 0.1) 40%,
+                rgba($jc-deep, 0.85) 64%,
+                rgba($jc-deep, 0.97) 100%),
+            linear-gradient(90deg, rgba($jc-primary, 0.3), rgba($jc-primary, 0));
+    }
+
+    .jc-logo {
+        text-shadow: 0 1px 8px rgba(#000, 0.35);
+    }
+
+    h2 {
+        color: #fff;
+        font-size: 1.7rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+        max-width: 22rem;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 1.5rem 0 0;
+
+        li {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+            font-size: 0.92rem;
+        }
+
+        .bi {
+            color: $jc-gold;
+            font-size: 1.1rem;
+        }
+    }
+}
+
+.jc-modal-aside-body {
+    margin-top: auto;
+}
+
+.jc-modal-aside-foot {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(#fff, 0.16);
+    font-size: 0.8rem;
+    color: rgba(#fff, 0.75);
+}
+
+.jc-modal-main {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 1.5rem 1.75rem 2rem;
+    background: #fff;
+
+    @include media-breakpoint-up(sm) {
+        padding: 1.75rem 2.75rem 2.5rem;
+    }
+}
+
+.jc-modal-top {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.25rem;
+
+    @include media-breakpoint-up(lg) {
+        margin-bottom: 0.5rem;
+    }
+}
+
+.jc-auth-modal-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: $jc-primary;
+    margin-bottom: 0.25rem;
+}
+
+.jc-auth-modal-sub {
+    color: $ink-soft;
+    margin-bottom: 1.5rem;
+}
+
+.jc-auth-modal-foot {
+    text-align: center;
+    margin: 1.25rem 0 0;
+    color: $muted;
+}
+
+// Hero photo slider (cross-fade). Positions keep each photo's subject in view.
+.jc-hero-photo {
+    .jc-slide {
+        opacity: 0;
+        transition: opacity 1.2s ease;
+
+        &.is-active {
+            opacity: 1;
+        }
+    }
+
+    .jc-pos-1 { object-position: center 38%; }
+    .jc-pos-2 { object-position: 40% 40%; }
+    .jc-pos-3 { object-position: center 30%; }
+    .jc-pos-4 { object-position: center 45%; }
+
+    @include media-breakpoint-down(lg) {
+        display: block;
+        position: relative;
+        height: 15rem;
+        margin: -4rem 0 2rem;
+
+        img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+}
+
+.jc-slider-dots {
+    position: absolute;
+    z-index: 2;
+    right: 1.5rem;
+    bottom: 1.25rem;
+    display: flex;
+    gap: 0.5rem;
+
+    @include media-breakpoint-up(lg) {
+        bottom: 5.5rem;
+        right: 2rem;
+    }
+
+    button {
+        width: 0.65rem;
+        height: 0.65rem;
+        padding: 0;
+        border: 0;
+        border-radius: 1rem;
+        background: rgba(#fff, 0.7);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+        transition: width 0.3s, background-color 0.3s;
+
+        &.is-active {
+            width: 1.75rem;
+            background: #fff;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jc-hero-photo .jc-slide {
+        transition: none;
+    }
+}
+
+// The sign-in pop-up is shorter: give the photo room and keep just the headline over it.
+#login-modal {
+    .jc-auth-split {
+        @include media-breakpoint-up(lg) {
+            min-height: 36rem;
+        }
+    }
+
+    .jc-modal-aside ul {
+        display: none;
+    }
+
+    .jc-modal-main {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .jc-modal-top {
+        margin-bottom: auto;
+    }
+
+    .jc-auth-modal-foot {
+        margin-bottom: auto;
+    }
+}
+
+// Compact forms inside the pop-ups so the whole sign-up form fits without scrolling.
+.jc-modal-main {
+    .mb-3 {
+        margin-bottom: 0.8rem !important;
+    }
+
+    .form-label {
+        margin-bottom: 0.25rem;
+        font-size: 0.9rem;
+    }
+
+    .form-control {
+        padding-top: 0.45rem;
+        padding-bottom: 0.45rem;
+    }
+
+    .form-text,
+    .invalid-feedback {
+        margin-top: 0.2rem;
+        font-size: 0.75rem;
+    }
+
+    .form-check-label {
+        font-size: 0.88rem;
+    }
+}
+
+#register-modal {
+    .jc-modal-main {
+        padding-top: 1.25rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .jc-auth-modal-sub {
+        margin-bottom: 1rem;
+    }
+
+    .jc-modal-top {
+        margin-bottom: 0;
+    }
+
+    .jc-auth-modal-foot {
+        margin-top: 0.85rem;
+    }
+}
+
+.jc-auth-modal .modal-dialog {
+    @include media-breakpoint-up(lg) {
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+        min-height: calc(100% - 2rem);
+    }
+}
+
+.jc-auth-split {
+    @include media-breakpoint-up(lg) {
+        max-height: calc(100vh - 2rem);
+    }
+}
+
+// Short screens: keep only the headline on the photo panel.
+@media (max-height: 760px) {
+    .jc-modal-aside ul {
+        display: none;
+    }
+}
+
+// Short screens: drop the small hints in the sign-up pop-up so it still fits.
+@media (max-height: 680px) {
+    #register-modal {
+        .form-text {
+            display: none;
+        }
+
+        .jc-auth-modal-title {
+            font-size: 1.4rem;
+        }
+    }
+}
+
+// Password eye button and date picker button inside fields
+.jc-pass,
+.jc-date {
+    position: relative;
+
+    .form-control {
+        padding-right: 2.9rem;
+
+        &.is-invalid {
+            background-position: right 2.6rem center;
+            padding-right: 4.6rem;
+        }
+    }
+
+    // Wrapping the input breaks Bootstrap's sibling rule, so show messages directly.
+    ~ .invalid-feedback {
+        display: block;
+    }
+}
+
+.jc-field-btn {
+    position: absolute;
+    top: 50%;
+    right: 0.35rem;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: $muted;
+    font-size: 1.1rem;
+
+    &:hover,
+    &[aria-expanded="true"],
+    &[aria-pressed="true"] {
+        color: $jc-primary;
+        background: $jc-tint;
+    }
+}
+
+// Calendar panel
+.jc-date-panel {
+    position: absolute;
+    z-index: 1080;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    width: 19rem;
+    padding: 0.85rem;
+    background: #fff;
+    border: 1px solid #e0e4e8;
+    border-radius: 0.9rem;
+    box-shadow: 0 18px 40px rgba(5, 25, 45, 0.18);
+}
+
+.jc-date-head {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.6rem;
+
+    .form-select {
+        padding-top: 0.3rem;
+        padding-bottom: 0.3rem;
+        font-weight: 600;
+        font-size: 0.88rem;
+    }
+
+    .form-select:first-of-type {
+        flex: 1.4;
+    }
+
+    .form-select:last-of-type {
+        flex: 1;
+    }
+}
+
+.jc-date-nav {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: $jc-navy;
+
+    &:hover:not(:disabled) {
+        background: $jc-tint;
+    }
+
+    &:disabled {
+        color: #c3c8cc;
+    }
+}
+
+.jc-date-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.2rem;
+    text-align: center;
+}
+
+.jc-date-dow {
+    font-size: 0.72rem;
+    font-weight: 650;
+    color: $muted;
+    padding: 0.25rem 0;
+}
+
+.jc-date-day {
+    height: 2.15rem;
+    border: 1.5px solid transparent;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: $jc-navy;
+    font-size: 0.88rem;
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
+
+    &:hover:not(:disabled) {
+        background: $jc-tint;
+    }
+
+    &.is-today {
+        border-color: #8fb4d1;
+    }
+
+    &.is-selected {
+        background: linear-gradient(180deg, #135080, $jc-primary);
+        color: #fff;
+    }
+
+    &:disabled {
+        color: #c3c8cc;
+    }
+}
+
+// Hero buttons: side by side, also on phones (two per row, equal width).
+.jc-hero-actions {
+    display: flex;
+    gap: 0.75rem;
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    @include media-breakpoint-down(sm) {
+        .btn {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 0.75rem 0.5rem;
+            font-size: 0.92rem;
+
+            .bi {
+                margin-right: 0.4rem !important;
+            }
+        }
+    }
+}
+
+// Very small phones: slightly smaller text and no icons so both labels fit.
+@media (max-width: 359.98px) {
+    .jc-hero-actions .btn {
+        font-size: 0.84rem;
+
+        .bi {
+            display: none;
+        }
+    }
+}
+
+// Services banner on phones and tablets: the photo fills the banner behind a green overlay.
+.jc-banner-photo {
+    @include media-breakpoint-down(lg) {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        clip-path: none;
+
+        img {
+            object-position: center 35%;
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: 100%;
+            background: linear-gradient(100deg, rgba($jc-deep, 0.94) 0%, rgba($jc-deep, 0.82) 55%, rgba(#0b375a, 0.55) 100%);
+        }
+    }
+}
+
+// Phones: service details stack on their own lines, without the divider.
+@include media-breakpoint-down(sm) {
+    .jc-svc-meta {
+        flex-direction: column;
+
+        span + span {
+            margin-left: 0;
+            padding-left: 0;
+            border-left: 0;
+        }
+    }
+}
+
+// Booking step cards with a photo on top
+.jc-how-steps {
+    li {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        &::before {
+            z-index: 2;
+            top: 0.75rem;
+            right: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.1rem;
+            height: 2.1rem;
+            border-radius: 50%;
+            background: $jc-gold;
+            color: $jc-navy;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(10, 35, 60, 0.14);
+
+            .jc-how-photo {
+                transform: scale(1.05);
+            }
+        }
+    }
+
+    h3 {
+        margin-top: 0.85rem;
+    }
+}
+
+.jc-how-photo {
+    display: block;
+    width: 100%;
+    height: 10rem;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.jc-how-photo-1 { object-position: center 40%; }
+.jc-how-photo-2 { object-position: 60% 30%; }
+.jc-how-photo-3 { object-position: center 35%; }
+.jc-how-photo-4 { object-position: 30% 30%; }
+.jc-how-photo-5 { object-position: center 30%; }
+
+.jc-how-body {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 0 1.25rem 1.35rem;
+    background: #fff;
+
+    .jc-how-icon {
+        margin-top: -1.5rem;
+        border: 3px solid #fff;
+        box-shadow: 0 6px 16px rgba(10, 35, 60, 0.2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jc-how-steps li,
+    .jc-how-photo {
+        transition: none;
+    }
+
+    .jc-how-steps li:hover,
+    .jc-how-steps li:hover .jc-how-photo {
+        transform: none;
+    }
+}
+
+// Services banner slider: same cross-fade as the home hero, banner design unchanged.
+.jc-banner-photo {
+    .jc-slide {
+        opacity: 0;
+        transition: opacity 1.2s ease;
+
+        &.is-active {
+            opacity: 1;
+        }
+    }
+
+    .jc-bpos-1 { object-position: center 42%; }
+    .jc-bpos-2 { object-position: center 38%; }
+    .jc-bpos-3 { object-position: 40% 40%; }
+    .jc-bpos-4 { object-position: center 30%; }
+    .jc-bpos-5 { object-position: center 45%; }
+
+    .jc-slider-dots {
+        right: 1.25rem;
+        bottom: 1rem;
+
+        @include media-breakpoint-up(lg) {
+            right: 2rem;
+            bottom: 1.25rem;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jc-banner-photo .jc-slide {
+        transition: none;
+    }
+}
+
+
+// Footer contact list with icons
+.jc-footer-contact {
+    li {
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+    }
+
+    .bi {
+        color: $jc-gold;
+        margin-top: 0.1rem;
+    }
+}
+
+// Services page: plan your visit
+.jc-visit {
+    padding: 3.5rem 0 4rem;
+    background: #f5f8fa;
+    border-top: 1px solid #e3e8ec;
+}
+
+.jc-visit-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.jc-visit-card {
+    position: relative;
+    padding: 1.5rem 1.35rem;
+    background: #fff;
+    border: 0;
+    border-radius: $jc-radius;
+    box-shadow: $jc-shadow;
+
+    h3 {
+        font-size: 1.05rem;
+        font-weight: 750;
+        color: $jc-navy;
+        margin: 1rem 0 0.4rem;
+    }
+
+    p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: $ink-soft;
+    }
+
+}
+
+.jc-visit-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.85rem;
+    background: $jc-tint;
+    color: $jc-primary;
+    font-size: 1.35rem;
+}
+
+
+// Home: "Ready to book?" band with a live next-free-appointment ticket
+.jc-cta {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 3rem 3.25rem;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    color: #fff;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(#fff, 0.10), transparent 45%),
+        linear-gradient(120deg, $jc-deep 0%, #124f80 55%, $jc-primary 100%);
+    box-shadow: 0 24px 50px rgba(14, 63, 102, 0.25);
+
+    @include media-breakpoint-down(lg) {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 2.25rem 1.5rem;
+    }
+}
+
+// The JCRC cross, large and faint, as the band's watermark
+.jc-cta-mark {
+    position: absolute;
+    left: -3rem;
+    bottom: -4.5rem;
+    width: 16rem;
+    height: 16rem;
+    fill: rgba(#fff, 0.05);
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+.jc-cta-copy {
+    position: relative;
+    max-width: 34rem;
+
+    h2 {
+        color: #fff;
+        font-family: $jc-heading;
+        font-weight: 800;
+        font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem);
+        letter-spacing: -0.02em;
+        margin-bottom: 0.6rem;
+    }
+
+    p {
+        color: rgba(#fff, 0.82);
+        font-size: 1.05rem;
+        margin-bottom: 1.6rem;
+    }
+}
+
+.jc-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+
+    @include media-breakpoint-down(sm) {
+        .btn {
+            flex: 1 1 0;
+            white-space: nowrap;
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+            font-size: 0.95rem;
+        }
+    }
+}
+
+.jc-btn-gold {
+    background: $jc-gold;
+    border-color: $jc-gold;
+    color: $jc-navy;
+    font-weight: 700;
+
+    &:hover,
+    &:focus-visible {
+        background: #f0bd43;
+        border-color: #f0bd43;
+        color: $jc-navy;
+    }
+}
+
+.jc-cta-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    color: rgba(#fff, 0.8);
+
+    .bi {
+        color: $jc-gold;
+        margin-right: 0.45rem;
+    }
+}
+
+// The ticket: a white card with a perforated tear line and a stub
+.jc-ticket {
+    position: relative;
+    width: 19rem;
+    color: $jc-navy;
+    background: #fff;
+    border-radius: 1.1rem;
+    box-shadow: 0 20px 40px rgba(5, 25, 45, 0.35);
+    transform: rotate(2deg);
+
+    @include media-breakpoint-down(lg) {
+        width: 100%;
+        max-width: 22rem;
+        transform: none;
+    }
+}
+
+.jc-ticket-main {
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem 1.5rem 1.25rem;
+    border-top: 6px solid $jc-gold;
+    border-radius: 1.1rem 1.1rem 0 0;
+}
+
+.jc-ticket-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $muted;
+}
+
+.jc-ticket-day {
+    margin-top: 0.6rem;
+    font-family: $jc-heading;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: $jc-primary;
+}
+
+.jc-ticket-time {
+    font-family: $jc-heading;
+    font-weight: 800;
+    font-size: 3.4rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+
+    small {
+        margin-left: 0.35rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 0;
+        color: $muted;
+    }
+}
+
+.jc-ticket-date {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: $ink-soft;
+}
+
+// Tear line: dashed rule with two half-circle notches cut out of the sides
+.jc-ticket-stub {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.1rem 1.5rem 1.25rem;
+    border-top: 2px dashed #d6dee6;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        top: -0.75rem;
+        width: 1.4rem;
+        height: 1.4rem;
+        border-radius: 50%;
+        background: #165f99;
+    }
+
+    &::before {
+        left: -0.7rem;
+    }
+
+    &::after {
+        right: -0.7rem;
+    }
+
+    .svc-icon {
+        width: 2.6rem;
+        height: 2.6rem;
+        font-size: 1.25rem;
+        border-radius: 0.7rem;
+    }
+}
+
+.jc-ticket-svc {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.jc-ticket-len {
+    display: block;
+    font-size: 0.8rem;
+    color: $muted;
+}
+
+
+// Appointment statuses: the usual path as a flow, other outcomes beneath
+.jc-statuses {
+    padding: 2rem;
+    border: 0;
+    box-shadow: $jc-shadow;
+
+    @include media-breakpoint-down(sm) {
+        padding: 1.5rem 1.15rem;
+    }
+}
+
+.jc-statuses-head {
+    margin-bottom: 1.5rem;
+
+    h3 {
+        margin-bottom: 0.25rem;
+    }
+
+    p {
+        margin: 0;
+        color: $ink-soft;
+    }
+}
+
+.jc-status-group {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: $jc-navy;
+    margin: 0 0 0.75rem;
+}
+
+.jc-status-flow,
+.jc-status-other {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include media-breakpoint-down(md) {
+        grid-template-columns: 1fr;
+    }
+
+    li {
+        position: relative;
+        display: flex;
+        gap: 0.85rem;
+        align-items: flex-start;
+        padding: 1rem;
+        border-radius: 0.9rem;
+        background: #f5f8fa;
+    }
+
+    p {
+        margin: 0.45rem 0 0;
+        font-size: 0.88rem;
+        color: $ink-soft;
+    }
+}
+
+.jc-status-flow {
+    margin-bottom: 1.75rem;
+
+    li {
+        background: $jc-tint;
+    }
+
+    // Arrows between the steps of the usual path
+    li + li::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: -0.85rem;
+        width: 0.7rem;
+        height: 0.7rem;
+        border-top: 2px solid $jc-primary;
+        border-right: 2px solid $jc-primary;
+        transform: translateY(-50%) rotate(45deg);
+
+        @include media-breakpoint-down(md) {
+            top: -0.8rem;
+            left: 1.75rem;
+            transform: rotate(135deg);
+        }
+    }
+}
+
+.jc-status-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 1.15rem;
+    box-shadow: 0 3px 10px rgba(10, 35, 60, 0.08);
+}
+
+.jc-status-pending { color: #b7791f; }
+.jc-status-confirmed { color: $jc-primary; }
+.jc-status-completed { color: #1b8a4d; }
+.jc-status-declined { color: #c0392b; }
+.jc-status-cancelled { color: #6b7785; }
+.jc-status-noshow { color: #8a5a00; }
+
+// Photo cards (same style as the company website service cards)
+.jc-photo-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+
+    @include media-breakpoint-down(md) {
+        grid-template-columns: 1fr;
+        max-width: 26rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+.jc-photo-card {
+    position: relative;
+    padding: 1rem 1rem 1.5rem;
+    text-align: center;
+    background: linear-gradient(180deg, #eaf4fc 0%, #f6fbff 100%);
+    border-radius: 0.75rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10), 0 -6px 18px rgba(0, 0, 0, 0.06);
+
+    h3 {
+        margin: 0.5rem 0 0.5rem;
+        font-family: $jc-heading;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: $jc-deep;
+    }
+
+    p {
+        margin: 0 auto;
+        max-width: 19rem;
+        font-size: 0.9rem;
+        color: $ink-soft;
+    }
+}
+
+.jc-photo-card-img {
+    height: 10rem;
+    overflow: hidden;
+    border-radius: 0.5rem;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .jc-pc-1 { object-position: center 30%; }
+    .jc-pc-2 { object-position: center 35%; }
+    .jc-pc-3 { object-position: center 55%; }
+}
+
+.jc-photo-card-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    margin-top: -1.5rem;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: $jc-primary;
+    color: #fff;
+    font-size: 1.2rem;
+    box-shadow: 0 6px 14px rgba(10, 35, 60, 0.2);
+}
+
+// Emergency notice
+.jc-emergency {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-top: 1.5rem;
+    padding: 1.15rem 1.35rem;
+    border-radius: 1rem;
+    background: #fff5f4;
+    border-left: 5px solid #d64535;
+    box-shadow: $jc-shadow;
+
+    @include media-breakpoint-down(sm) {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+}
+
+.jc-emergency-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: #d64535;
+    color: #fff;
+    font-size: 1.35rem;
+}
+
+.jc-emergency-text {
+    flex: 1;
+    min-width: 0;
+
+    strong {
+        display: block;
+        font-family: $jc-heading;
+        font-size: 1.05rem;
+        color: #7a1d14;
+    }
+
+    p {
+        margin: 0.15rem 0 0;
+        color: #7a3a33;
+        font-size: 0.92rem;
+    }
+}
+
+.jc-emergency-call {
+    flex: none;
+    background: #d64535;
+    border-color: #d64535;
+    color: #fff;
+    font-weight: 700;
+
+    &:hover {
+        background: #b8372a;
+        border-color: #b8372a;
+        color: #fff;
+    }
+}

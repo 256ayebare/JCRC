@@ -3,6 +3,7 @@
 namespace App\Actions\Fortify;
 
 use App\Models\User;
+use App\Notifications\WelcomeNotification;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -29,7 +30,7 @@ class CreateNewUser implements CreatesNewUsers
             'privacy_consent.accepted' => 'You must accept the privacy notice to create an account.',
         ])->validate();
 
-        return DB::transaction(function () use ($input) {
+        $user = DB::transaction(function () use ($input) {
             $user = User::create([
                 'name' => $input['name'],
                 'email' => $input['email'],
@@ -44,5 +45,9 @@ class CreateNewUser implements CreatesNewUsers
 
             return $user;
         });
+
+        $user->notify(new WelcomeNotification);
+
+        return $user;
     }
 }

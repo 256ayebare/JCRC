@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\Route;
 // Public pages
 Route::get('/', [PublicPageController::class, 'home'])->name('home');
 Route::get('/services', [PublicPageController::class, 'services'])->name('services');
-Route::view('/how-it-works', 'public.how-it-works')->name('how-it-works');
 Route::view('/about', 'public.about')->name('about');
 Route::view('/contact', 'public.contact')->name('contact');
 Route::view('/privacy', 'public.privacy')->name('privacy');

@@ -5,7 +5,8 @@
         'password-updated' => 'Your password has been changed.',
     ];
     $status = session('status');
-    $success = session('success') ?? ($status ? ($statusMessages[$status] ?? $status) : null);
+    // The booking confirmation page shows its own success panel.
+    $success = session('booked') ? null : (session('success') ?? ($status ? ($statusMessages[$status] ?? $status) : null));
 
     // On a local install without a mail server nothing leaves the computer, so say so rather than implying delivery.
     $mailIsLogged = app()->isLocal() && in_array(config('mail.default'), ['log', 'array'], true);
