@@ -27,6 +27,10 @@
             backdrop-filter: blur(8px);
         }
 
+        section[id] {
+            scroll-margin-top: 60px;
+        }
+
         .hero-section {
             position: relative;
             min-height: 92vh;
@@ -61,6 +65,17 @@
         .feature-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 12px 24px rgba(13, 59, 102, 0.08);
+        }
+
+        .service-card {
+            border: 0;
+            border-radius: 0.375rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+
+        .service-card:focus-within {
+            outline: 3px solid var(--jcrc-blue);
+            outline-offset: 2px;
         }
 
         .feature-icon {
@@ -174,21 +189,25 @@
 
                     <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
                         @auth
-    <a href="{{ $dashboardUrl }}"
-       class="btn btn-primary btn-lg px-4 fw-semibold shadow">
-        <i class="bi bi-calendar2-check me-2"></i>Go to Dashboard
-    </a>
-@else
-                            <a href="{{ Route::has('register') ? route('register') : url('/register') }}"
-                               class="btn btn-primary btn-lg px-4 fw-semibold shadow">
-                                <i class="bi bi-calendar-plus me-2"></i>Make Appointment
+                            <a href="{{ $dashboardUrl }}" class="btn btn-light btn-lg px-4 fw-semibold shadow" style="color: var(--jcrc-navy);">
+                                <i class="bi bi-calendar2-check me-2"></i>Go to Dashboard
                             </a>
-                            <a href="{{ Route::has('login') ? route('login') : url('/login') }}"
-                               class="btn btn-outline-light btn-lg px-4 fw-semibold">
-                                <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+                        @else
+                            <a href="{{ route('register') }}" class="btn btn-light btn-lg px-4 fw-semibold shadow" style="color: var(--jcrc-navy);">
+                                <i class="bi bi-person-plus me-2"></i>Register as a Patient
                             </a>
                         @endauth
+                        <a href="#services" class="btn btn-outline-light btn-lg px-4 fw-semibold">
+                            <i class="bi bi-clipboard2-pulse me-2"></i>View Healthcare Services
+                        </a>
                     </div>
+
+                    @guest
+                        <p class="mt-3 mb-0">
+                            Already registered?
+                            <a href="{{ route('login') }}" class="text-white fw-semibold">Sign in</a>
+                        </p>
+                    @endguest
 
                     <div class="row g-3 justify-content-center mt-5 pt-3 border-top border-light border-opacity-25">
                         <div class="col-6 col-md-3">
@@ -213,8 +232,46 @@
         </div>
     </header>
 
-    {{-- Services / Highlights --}}
-    <section id="services" class="py-5">
+    {{-- Bookable Services --}}
+    <section id="services" class="pt-5">
+        <div class="container pt-4">
+            <div class="text-center mb-5">
+                <h2 class="display-6 fw-bold" style="color: #0b4f88;">Healthcare Services</h2>
+                <p class="text-muted mb-0">Select from our available appointment services at JCRC Lubowa.</p>
+            </div>
+
+            <div class="row g-4">
+                @forelse ($services as $service)
+                    <div class="col-md-6">
+                        <div class="card h-100 bg-white feature-card service-card p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <h5 class="fw-semibold mb-0" style="color: #0b4f88;">{{ $service->name }}</h5>
+                                <span class="badge bg-primary">{{ $service->duration_minutes }} mins</span>
+                            </div>
+                            <p class="text-muted mb-3">
+                                {{ $service->description ?? 'Scheduled consultation and care with a JCRC healthcare provider.' }}
+                            </p>
+                            <div class="mt-auto">
+                                {{-- stretched-link makes the whole card clickable --}}
+                                <a href="{{ route('services.book', $service) }}"
+                                   class="btn btn-outline-primary btn-sm stretched-link"
+                                   aria-label="Book Appointment: {{ $service->name }}">
+                                    Book Appointment
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-12">
+                        <div class="alert alert-info mb-0">No healthcare services are open for booking right now.</div>
+                    </div>
+                @endforelse
+            </div>
+        </div>
+    </section>
+
+    {{-- Highlights --}}
+    <section class="py-5">
         <div class="container py-4">
             <div class="text-center mb-5">
                 <h2 class="fw-bold" style="color: var(--jcrc-navy);">Streamlined Clinic Scheduling</h2>

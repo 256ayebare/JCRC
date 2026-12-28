@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\PatientProfile;
 use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -84,7 +85,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('patient.dashboard')->with('status', 'Welcome to JCRC! Your patient account is ready.');
+        return $this->patientLanding()->with('status', 'Welcome to JCRC! Your patient account is ready.');
     }
 
     public function logout(Request $request)
@@ -101,7 +102,17 @@ class AuthController extends Controller
         return match ($role) {
             'admin', 'receptionist' => redirect()->route('staff.dashboard'),
             'doctor' => redirect()->route('doctor.dashboard'),
-            default => redirect()->route('patient.dashboard'),
+            default => $this->patientLanding(),
         };
+    }
+
+    /** Send a patient to their dashboard, opened at the service they chose before signing in. */
+    private function patientLanding(): RedirectResponse
+    {
+        $serviceId = session()->pull('booking_service_id');
+
+        return $serviceId
+            ? redirect()->to(route('patient.dashboard', ['service_id' => $serviceId]) . '#book-session')
+            : redirect()->route('patient.dashboard');
     }
 }
